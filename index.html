@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Yarukoto — a self-hosted todo app for your household</title>
-<meta name="description" content="A self-hosted todo app with native iPhone, Android and Mac apps, shared household lists with QR sign-in, and Home Assistant to-do lists. One container, one SQLite file, your data on your own server." />
+<meta name="description" content="A self-hosted todo app with native iPhone, Android and Mac apps, shared household lists with QR sign-in, habit tracking, and Home Assistant to-do lists. One container, one SQLite file, your data on your own server." />
 <link rel="canonical" href="https://yarukotoapp.com/" />
 
 <meta property="og:type" content="website" />
@@ -31,6 +31,7 @@
   <nav class="site-nav">
     <a href="#native">Native apps</a>
     <a href="#plan">Plan</a>
+    <a href="#habits">Habits</a>
     <a href="#vim">Vim keys</a>
     <a href="#household">Household</a>
     <a href="#home-assistant">Home Assistant</a>
@@ -47,7 +48,7 @@
       <div class="hero-copy">
         <div class="eyebrow">Self-hosted todo app</div>
         <h1>Your household's tasks,<br class="br-wide" /> on your&nbsp;server.</h1>
-        <p class="lede">One container, one SQLite file. Apps for iPhone, Android, the Mac and Windows, shared lists for everyone at home, and your to-dos right inside Home Assistant.</p>
+        <p class="lede">One container, one SQLite file. Apps for iPhone, Android, the Mac and Windows, shared lists for everyone at home, habits with a streak to keep, and your to-dos right inside Home Assistant.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="https://wyne.github.io/yarukoto/">Try the live demo</a>
           <a class="btn btn-secondary" href="https://github.com/wyne/yarukoto">View the source</a>
@@ -121,7 +122,9 @@
             <li>A real Mac Catalyst app with resizable panes, hover, right-click and a menu bar of its own.</li>
             <li>Built for the keyboard: <kbd>Tab</kbd> between panes, arrows or <kbd>j</kbd> <kbd>k</kbd> to move, <kbd>⌘K</kbd> to go anywhere. <a href="#keyboard">See the keys</a></li>
             <li>A dense layout made for a pointer, text you can size with <kbd>⌘=</kbd> and <kbd>⌘−</kbd>, and a window that narrows to a slim column beside your work.</li>
-            <li>A menu bar icon with the count due today. Tick off Today's tasks from its menu, and closing the window keeps sync and reminders running. It can open at login, too.</li>
+            <li>A menu bar icon whose menu lists what's <b>Overdue</b> and what's due <b>Today</b>, each under its own heading. Tick tasks off right there, and closing the window keeps sync and reminders running. It can open at login, too.</li>
+            <li>A badge count you choose: Today, Overdue, or off. It sets the menu bar number and the Dock badge alike.</li>
+            <li>Updates install in place. One that's waiting shows as a pill beside Settings, rather than a window over your work.</li>
             <li>System undo, so Edit ▸ Undo reads “Undo Complete Task”. Signed and notarized builds.</li>
           </ul>
         </div>
@@ -149,7 +152,7 @@
           <span class="dl-meta">Windows 10 and 11 · .exe</span>
         </div>
       </div>
-      <p class="dl-note">The Windows installer isn't signed yet, so the first time it runs Windows asks you to choose <b>More info</b>, then <b>Run anyway</b>. Both apps check for new versions and offer the download when one is out. Every version is on the <a href="https://github.com/wyne/yarukoto/releases">releases page</a>.</p>
+      <p class="dl-note">The Windows installer isn't signed yet, so the first time it runs Windows asks you to choose <b>More info</b>, then <b>Run anyway</b>. The Mac app installs new versions in place; the Windows app checks for them and offers the download. Every version is on the <a href="https://github.com/wyne/yarukoto/releases">releases page</a>.</p>
     </div>
   </section>
 
@@ -188,6 +191,53 @@
           <li><b>Change your mind.</b> Drag back to the button to cancel, and nothing moves.</li>
           <li><b>Move what's planned.</b> Drag a task out of the agenda onto another day in the month.</li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== habits ===================== -->
+  <section id="habits" class="section shell">
+    <div class="section-head">
+      <div class="eyebrow">Habits</div>
+      <h2>Habits, and a paper crane for every perfect day</h2>
+      <p class="section-intro">The things you mean to do every day, or three times a week, or every few days, live beside your tasks in a tab of their own. Tick one off and the day's ring fills; keep them all and a crane folds itself.</p>
+    </div>
+    <div class="plan-grid">
+      <div class="browser">
+        <div class="browser-bar">
+          <i></i><i></i><i></i>
+          <span class="url">yarukoto.local:8080/habits</span>
+        </div>
+        <img src="assets/web-habits.webp" width="1600" height="1000" alt="The Habits tab: a ring for today's progress folding a paper crane, a week grid of seven habits with their check-ins, and a streak for each" loading="lazy" />
+      </div>
+      <ul class="ticks plan-points">
+        <li><b>Any rhythm.</b> Every day, chosen weekdays, every few days or weeks, or a number of times a week or month.</li>
+        <li><b>More than once a day.</b> Eight glasses of water is eight taps, with the count on the button.</li>
+        <li><b>Streaks that fit the habit.</b> Days in a row, weeks in a row, or 1 of 3 this week.</li>
+        <li><b>The past year at a glance,</b> for every habit together or one at a time. Missed a day? Fill it in from the habit's calendar.</li>
+        <li><b>Its own sound.</b> Keeping a habit plays a soft press and two wooden notes, apart from a task's ding.</li>
+      </ul>
+    </div>
+    <div class="habits-phones">
+      <div class="habits-phone-pair">
+        <div class="phone-frame">
+          <img src="assets/habits-phone.webp" width="600" height="1298" alt="Habits on a phone: what's due today, what's left this week, and what's done, each with its streak" loading="lazy" />
+        </div>
+        <div class="phone-frame">
+          <img src="assets/habits-perfect-day-phone.webp" width="600" height="1298" alt="A perfect day: a folded paper crane over misty hills at sunrise, with the week's perfect days marked below" loading="lazy" />
+        </div>
+      </div>
+      <div>
+        <h3>A crane for the last one</h3>
+        <p class="body-copy">Each habit kept folds the paper in the day's ring a little further. The last one finishes it, and the crane lands on the water.</p>
+        <ul class="ticks">
+          <li><b>A collection, month by month.</b> Every perfect day leaves a crane, and any of them can be folded again.</li>
+          <li><b>Reminders at the times you pick,</b> only on the days a habit asks for and only while it isn't done.</li>
+          <li><b>Or before you usually do it.</b> Yarukoto learns when you tend to check in and reminds you half an hour earlier.</li>
+        </ul>
+        <figure class="framed framed-shadow habits-reminders">
+          <img src="assets/habits-reminders.webp" width="670" height="335" alt="The Remind me section of a new habit: a 9:00 AM reminder and the Before I usually do it option turned on" loading="lazy" />
+        </figure>
       </div>
     </div>
   </section>
@@ -274,7 +324,7 @@
   <section id="quickadd" class="section shell">
     <div class="split split-shot-left">
       <div class="framed framed-shadow">
-        <img src="assets/web-quick-add.webp" width="1440" height="600" alt="The add field with 'pay water bill ~house fri 10am #bills !high' typed in: each token is tinted where it was typed, a suggestion offers !high to complete with Tab, and the date, priority and list buttons light up to match" loading="lazy" />
+        <img src="assets/web-quick-add.webp" width="1440" height="600" alt="The add field with 'pay water bill ~house fri 10am #bills !high' typed in: each token is tinted where it was typed, a suggestion offers !high to complete with Tab, and the date, time, priority and list buttons light up to match" loading="lazy" />
       </div>
       <div>
         <h2>Add tasks in one line</h2>
@@ -282,7 +332,8 @@
         <p class="body-copy" style="margin:0">The due date and time, the <code>#tag</code>, the <code>!priority</code> and the <code>~list</code> come out of one line. Each one is tinted where you type it, so you can see what was understood before you commit, and anything unrecognized stays as the title. Tab completes the list, tag or priority being typed.</p>
         <ul class="ticks">
           <li>Repeats in the same line: <code>every mon, wed</code>, <code>every 2 weeks</code>, or <code>every! 3 days</code> to count from when it's done.</li>
-          <li>Subtasks, Markdown notes, tags, priorities, due dates and times.</li>
+          <li>Subtasks, Markdown notes, tags, priorities, due dates and times. Once a date is set, a clock beside it picks the time.</li>
+          <li>Repeats due weeks away fold into <b>Upcoming repeats</b>, and a date in another year says which.</li>
           <li>Reminders, with Mark done and Snooze right on the notification.</li>
           <li>Undo for completing and trashing, and Trash you can restore from.</li>
         </ul>
@@ -301,7 +352,8 @@
           <li><b>Tab between panes:</b> sidebar, add field, list and task. <kbd>⇧Tab</kbd> goes back, and in a task it steps from title to notes to subtasks.</li>
           <li><b>Arrows to move:</b> <kbd>↑</kbd> <kbd>↓</kbd> through tasks or views, <kbd>⌘↑</kbd> <kbd>⌘↓</kbd> to either end, <kbd>Space</kbd> to peek and <kbd>↩</kbd> to edit.</li>
           <li><b>Or vim, built in:</b> <kbd>j</kbd> <kbd>k</kbd>, <kbd>gg</kbd> <kbd>G</kbd>, <kbd>{</kbd> <kbd>}</kbd> and the <kbd>z</kbd> folds work in every task list. <a href="#vim">See the vim keys</a></li>
-          <li><b>On the Mac, one key per place:</b> <kbd>⌘1</kbd>–<kbd>⌘7</kbd> for views, <kbd>⌘S</kbd> and <kbd>⌘D</kbd> for the sidebar and task pane.</li>
+          <li><b>Retrace your steps:</b> <kbd>⌃Tab</kbd> flips back to the task you had open before, <kbd>⌘[</kbd> <kbd>⌘]</kbd> go back and forward through views, and <kbd>⇧⌘[</kbd> <kbd>⇧⌘]</kbd> step through the sidebar.</li>
+          <li><b>On the Mac, one key per place:</b> <kbd>⌘1</kbd>–<kbd>⌘9</kbd> for views, <kbd>⌘S</kbd> and <kbd>⌘D</kbd> for the sidebar and task pane.</li>
           <li><b><kbd>⌘K</kbd> for everything else:</b> go to any list, tag, view or filter, change grouping and sort, or file the selected tasks with <kbd>⇧⌘M</kbd> Move to List and <kbd>⇧⌘T</kbd> Edit Tags. <kbd>⌘O</kbd> finds a task by name, and both live in the same menu, so one key hands over to the other.</li>
           <li><b>Hold <kbd>⌘</kbd> to see the keys</b> labelled on the sidebar, the add field and search. <kbd>⌘/</kbd> lists every shortcut, built from the same table as the menu bar, so it is never out of date. <a href="https://docs.yarukotoapp.com/using/keyboard/">All the keys</a></li>
         </ul>
@@ -421,6 +473,11 @@
           <span>Drag an unscheduled task onto a day. The month stays in view while you do.</span>
           <i class="showcase-progress" aria-hidden="true"></i>
         </button>
+        <button class="showcase-tab" role="tab" id="tab-columns" aria-controls="panel-columns" aria-selected="false" tabindex="-1">
+          <b>Columns</b>
+          <span>Any grouped view as columns, on a phone too. Drag a card across and its list, date, tag or priority changes with it.</span>
+          <i class="showcase-progress" aria-hidden="true"></i>
+        </button>
         <button class="showcase-tab" role="tab" id="tab-filters" aria-controls="panel-filters" aria-selected="false" tabindex="-1">
           <b>Saved filters</b>
           <span>Chores due this week, or everything tagged #bills. Save it once and it's a chip on every device, and a list in Home Assistant.</span>
@@ -440,7 +497,8 @@
         <div class="showcase-panels">
           <img role="tabpanel" id="panel-today" aria-labelledby="tab-today" data-url="yarukoto.local:8080/today" class="is-active" src="assets/web-today.webp" width="1600" height="1000" alt="Today view: due and overdue tasks from shared and private lists" loading="lazy" />
           <img role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" data-url="yarukoto.local:8080/calendar" src="assets/web-calendar.webp" width="1600" height="1000" alt="Plan view: a month grid above the day's agenda, with unscheduled tasks beside it ready to drag onto a day" loading="lazy" />
-          <img role="tabpanel" id="panel-filters" aria-labelledby="tab-filters" data-url="yarukoto.local:8080/browse?savedFilterId=sf-1" src="assets/web-filters.webp" width="1600" height="1000" alt="Browse with the Chores this week saved filter selected, showing four chores across the House list" loading="lazy" />
+          <img role="tabpanel" id="panel-columns" aria-labelledby="tab-columns" data-url="yarukoto.local:8080/inbox?folderId=f-home" src="assets/web-columns.webp" width="1600" height="1000" alt="The Home folder as columns: Groceries, House and Family side by side, each with its own Add task, and Completed folded to a strip" loading="lazy" />
+          <img role="tabpanel" id="panel-filters" aria-labelledby="tab-filters" data-url="yarukoto.local:8080/browse?savedFilterId=sf-1" src="assets/web-filters.webp" width="1600" height="1000" alt="Search with the Chores this week saved filter selected, showing four chores across the House list" loading="lazy" />
           <img role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" data-url="yarukoto.local:8080/today" src="assets/web-task-pane.webp" width="2000" height="1250" alt="Task pane beside the list with a due time, priority, Markdown notes and subtasks" loading="lazy" />
         </div>
       </div>

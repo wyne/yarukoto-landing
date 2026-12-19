@@ -732,10 +732,38 @@ kbd {
   border-radius: var(--screen-radius);
   background: var(--card);
 }
+.phone-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--screen-radius);
+  background: var(--card);
+}
+
+/* ---------- habits ---------- */
+.habits-phones {
+  display: grid;
+  grid-template-columns: auto minmax(0, 440px);
+  justify-content: center;
+  align-items: center;
+  gap: 72px;
+  margin-top: 96px;
+}
+.habits-phone-pair { display: flex; gap: 28px; align-items: flex-start; }
+.habits-phone-pair .phone-frame { --w: 240px; }
+.habits-phone-pair .phone-frame + .phone-frame { margin-top: 56px; }
+.habits-phones h3 { margin: 0 0 12px; font-size: 22px; }
+.habits-phones .body-copy { margin: 0; }
+.habits-reminders { margin: 28px 0 0; max-width: 400px; }
 @media (max-width: 1080px) {
   .plan-grid { grid-template-columns: 1fr; gap: 28px; }
+  .habits-phones { grid-template-columns: 1fr; justify-items: center; gap: 48px; }
 }
 @media (max-width: 760px) {
+  .habits-phones { margin-top: 72px; }
+  .habits-phone-pair { gap: 14px; }
+  .habits-phone-pair .phone-frame { --w: 160px; --bezel: 6px; }
+  .habits-phone-pair .phone-frame + .phone-frame { margin-top: 32px; }
   .plan-phone { grid-template-columns: 1fr; justify-items: center; gap: 32px; margin-top: 72px; }
   .phone-frame { --w: 232px; --bezel: 8px; }
 }
@@ -969,6 +997,7 @@ kbd {
   .after-grid { grid-template-columns: 1fr 1fr; }
   .showcase { grid-template-columns: 1fr; gap: 24px; }
   .showcase-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .showcase-tab:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .ha-shots .browser-small { right: 0; }
 }
 
