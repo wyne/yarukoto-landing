@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Yarukoto — a self-hosted todo app for your household</title>
-<meta name="description" content="A self-hosted todo app with native iPhone, Android and Mac apps, shared household lists with QR sign-in, habit tracking, and Home Assistant to-do lists. One container, one SQLite file, your data on your own server." />
+<meta name="description" content="A self-hosted todo app with native iPhone, Android and Mac apps, a browser extension, shared household lists with QR sign-in, habit tracking, and Home Assistant to-do lists. One container, one SQLite file, your data on your own server." />
 <link rel="canonical" href="https://yarukotoapp.com/" />
 
 <meta property="og:type" content="website" />
@@ -32,6 +32,7 @@
     <a href="#native">Native apps</a>
     <a href="#plan">Plan</a>
     <a href="#habits">Habits</a>
+    <a href="#extension">Extension</a>
     <a href="#vim">Vim keys</a>
     <a href="#household">Household</a>
     <a href="#home-assistant">Home Assistant</a>
@@ -190,6 +191,7 @@
           <li><b>Carry several.</b> Tap a few, then long-press any of them and they travel together.</li>
           <li><b>Change your mind.</b> Drag back to the button to cancel, and nothing moves.</li>
           <li><b>Move what's planned.</b> Drag a task out of the agenda onto another day in the month.</li>
+          <li><b>Swipe through the days.</b> A swipe across the columns moves the week one day at a time.</li>
         </ul>
       </div>
     </div>
@@ -240,6 +242,34 @@
         </figure>
       </div>
     </div>
+  </section>
+
+  <!-- ===================== paper ===================== -->
+  <section id="paper" class="section shell">
+    <div class="section-head">
+      <div class="eyebrow">Paper and ink</div>
+      <h2>Washi paper, ink and a sand garden</h2>
+      <p class="section-intro">Each list gets a washi print, and a few quiet places in the app get a picture of their own. All of it follows light and dark mode, and holds still when Reduce Motion is on.</p>
+    </div>
+    <div class="paper-grid">
+      <figure class="paper-item">
+        <div class="framed framed-shadow"><img src="assets/web-list-washi.webp" width="1600" height="1000" alt="The House list under a printed header of orange ginkgo-leaf washi paper, with the print's name beside the title" loading="lazy" /></div>
+        <figcaption><b>A print for every list.</b> Pick from eight washi papers when you make a list, or from the swatch beside its title. The sidebar shows a sample of each.</figcaption>
+      </figure>
+      <figure class="paper-item">
+        <div class="framed framed-shadow"><img src="assets/web-list-notebook.webp" width="1600" height="1000" alt="The House list as a notebook: the ginkgo paper wraps the page like a cover, with a strip of tape at the bottom" loading="lazy" /></div>
+        <figcaption><b>Or a notebook cover.</b> Settings ▸ List paper wraps the whole list in its paper instead. Each device keeps its own choice.</figcaption>
+      </figure>
+      <figure class="paper-item">
+        <div class="framed framed-shadow"><img src="assets/web-agenda-clear.webp" width="1600" height="1000" alt="An empty Agenda: an ink-wash landscape with a red sun, mountains and a heron in the shallows, under the words All clear. Enjoy the afternoon." loading="lazy" /></div>
+        <figcaption><b>An Agenda with nothing left</b> turns into an ink-wash landscape, and its light follows the time of day.</figcaption>
+      </figure>
+      <figure class="paper-item">
+        <div class="framed framed-shadow"><img src="assets/web-archive-garden.webp" width="1600" height="1000" alt="The Archive as a raked sand garden, with a stone for each of the last six months and a count of tasks finished since July" loading="lazy" /></div>
+        <figcaption><b>The Archive is a sand garden.</b> A stone for each month, and another raked ring for every two dozen tasks finished.</figcaption>
+      </figure>
+    </div>
+    <p class="paper-more">Plan's header follows the 24 solar terms of the year, and three paper cranes hang over a lake at the foot of the sidebar.</p>
   </section>
 
   <!-- ===================== household ===================== -->
@@ -332,12 +362,55 @@
         <p class="body-copy" style="margin:0">The due date and time, the <code>#tag</code>, the <code>!priority</code> and the <code>~list</code> come out of one line. Each one is tinted where you type it, so you can see what was understood before you commit, and anything unrecognized stays as the title. Tab completes the list, tag or priority being typed.</p>
         <ul class="ticks">
           <li>Repeats in the same line: <code>every mon, wed</code>, <code>every 2 weeks</code>, or <code>every! 3 days</code> to count from when it's done.</li>
-          <li>Subtasks, Markdown notes, tags, priorities, due dates and times. Once a date is set, a clock beside it picks the time.</li>
+          <li>Subtasks, notes, tags, priorities, due dates and times. Once a date is set, a clock beside it picks the time.</li>
           <li>Repeats due weeks away fold into <b>Upcoming repeats</b>, and a date in another year says which.</li>
           <li>Reminders, with Mark done and Snooze right on the notification.</li>
           <li>Undo for completing and trashing, and Trash you can restore from.</li>
         </ul>
       </div>
+    </div>
+  </section>
+
+  <!-- ===================== browser extension ===================== -->
+  <section id="extension" class="section shell">
+    <div class="section-head">
+      <div class="eyebrow">Browser extension</div>
+      <h2>Save the page you're on to your Inbox</h2>
+      <p class="section-intro">A recipe to try, an article for later, a product to compare. Click the toolbar button, or press <kbd>⌥⇧A</kbd> (<kbd>Alt+Shift+Y</kbd> on Windows), and the page lands in your Inbox with its address in the notes.</p>
+    </div>
+    <div class="split split-shot-left extension-split">
+      <div class="framed framed-shadow">
+        <img src="assets/extension-popup.webp" width="2240" height="940" alt="An article open in the browser, with a sentence highlighted, and Yarukoto's popup under its toolbar button: the page title ready to edit, the site and the highlighted sentence beneath, and an Add button" loading="lazy" />
+      </div>
+      <div>
+        <ul class="ticks">
+          <li><b>The title, ready to edit.</b> It's filled in and selected, so type to replace it, or press <kbd>↩</kbd> to keep it.</li>
+          <li><b>Highlight first to keep a quote.</b> Selected text goes in the notes under the address.</li>
+          <li><b>Right-click a link</b> to add the link instead of the page you're on.</li>
+          <li><b>Connects with a code.</b> Settings ▸ Household makes one to paste, and the extension shows up under Devices, where you can sign it out.</li>
+        </ul>
+        <p class="body-copy extension-note">For Chrome, Edge and other browsers that run Chrome extensions. It isn't in the Chrome Web Store yet, so for now it loads from a folder in the source. <a href="https://docs.yarukotoapp.com/using/browser-extension/">How to install it</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== notes ===================== -->
+  <section id="notes" class="section shell">
+    <div class="split split-shot-right split-notes">
+      <div>
+        <div class="eyebrow">Notes</div>
+        <h2>Notes that look like notes</h2>
+        <p class="body-copy">A task's notes are formatted as you write them: bold and italics show as bold and italics, and links as links, not as the symbols behind them. Underneath it's still Markdown, so nothing is locked in and the source is a tap away.</p>
+        <ul class="ticks">
+          <li><b>Photos in the note.</b> Add one from the toolbar or paste it in, and it syncs with the task to everyone who can see it.</li>
+          <li><b>Open it full size</b> to zoom, pan and save it, or share it from your phone.</li>
+          <li><b>Links open from the text.</b> An address written out in full becomes a link by itself.</li>
+          <li><b>A native editor on each platform,</b> so selection, spelling and the keyboard behave the way they do everywhere else.</li>
+        </ul>
+      </div>
+      <figure class="framed framed-shadow notes-shot">
+        <img src="assets/web-notes-pane.webp" width="590" height="1250" alt="A task's notes with bold and italic text and a photo of three paint swatch cards, under the formatting toolbar" loading="lazy" />
+      </figure>
     </div>
   </section>
 
@@ -485,7 +558,7 @@
         </button>
         <button class="showcase-tab" role="tab" id="tab-detail" aria-controls="panel-detail" aria-selected="false" tabindex="-1">
           <b>The whole task</b>
-          <span>Markdown notes, subtasks and a reminder, open beside the list so you never lose your place.</span>
+          <span>Formatted notes with photos, subtasks and a reminder, open beside the list so you never lose your place.</span>
           <i class="showcase-progress" aria-hidden="true"></i>
         </button>
       </div>
@@ -499,7 +572,7 @@
           <img role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" data-url="yarukoto.local:8080/calendar" src="assets/web-calendar.webp" width="1600" height="1000" alt="Plan view: a month grid above the day's agenda, with unscheduled tasks beside it ready to drag onto a day" loading="lazy" />
           <img role="tabpanel" id="panel-columns" aria-labelledby="tab-columns" data-url="yarukoto.local:8080/inbox?folderId=f-home" src="assets/web-columns.webp" width="1600" height="1000" alt="The Home folder as columns: Groceries, House and Family side by side, each with its own Add task, and Completed folded to a strip" loading="lazy" />
           <img role="tabpanel" id="panel-filters" aria-labelledby="tab-filters" data-url="yarukoto.local:8080/browse?savedFilterId=sf-1" src="assets/web-filters.webp" width="1600" height="1000" alt="Search with the Chores this week saved filter selected, showing four chores across the House list" loading="lazy" />
-          <img role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" data-url="yarukoto.local:8080/today" src="assets/web-task-pane.webp" width="2000" height="1250" alt="Task pane beside the list with a due time, priority, Markdown notes and subtasks" loading="lazy" />
+          <img role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" data-url="yarukoto.local:8080/today" src="assets/web-task-pane.webp" width="2000" height="1250" alt="Task pane beside the list with a date, priority, a tag, and formatted notes holding a photo of paint swatches" loading="lazy" />
         </div>
       </div>
       <p class="showcase-caption" data-showcase-caption aria-hidden="true">What's due today, or the next few days a section each, with the overdue on top and the finished folded away.</p>

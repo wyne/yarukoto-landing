@@ -768,6 +768,32 @@ kbd {
   .phone-frame { --w: 232px; --bezel: 8px; }
 }
 
+/* ---------- extension, notes, paper ---------- */
+.extension-note { margin: 22px 0 0; font-size: 14.5px; color: var(--muted); }
+.split-notes { grid-template-columns: minmax(340px, 520px) minmax(0, 340px); justify-content: center; }
+.notes-shot { margin: 0; width: 100%; max-width: 340px; justify-self: center; }
+.paper-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px 32px;
+}
+.paper-item { margin: 0; }
+.paper-item figcaption {
+  margin-top: 16px;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.paper-item figcaption b { color: var(--ink); font-weight: 600; }
+.paper-more { margin: 40px auto 0; max-width: 640px; text-align: center; font-size: 15.5px; color: var(--muted); }
+@media (max-width: 1080px) {
+  .split-notes { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .paper-grid { grid-template-columns: 1fr; gap: 36px; }
+  .notes-shot { max-width: 300px; }
+}
+
 /* ---------- native platforms ---------- */
 .platforms {
   display: grid;
