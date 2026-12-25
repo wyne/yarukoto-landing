@@ -16,12 +16,25 @@
 
 <link rel="icon" href="assets/favicon.png" />
 <link rel="apple-touch-icon" href="assets/app-icon-180.png" />
+<meta name="theme-color" content="#22376B" />
 
 <link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="home.css" />
 <link rel="preload" href="assets/fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="assets/fonts/plex-sans-700.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/shippori-mincho-500.woff2" as="font" type="font/woff2" crossorigin />
 </head>
-<body>
+<body class="home">
+
+<div class="lake" aria-hidden="true">
+  <canvas data-lake></canvas>
+  <div class="flock">
+    <img src="assets/lake/crane-rose.webp" alt="" width="360" height="360" />
+    <img src="assets/lake/crane-gold.webp" alt="" width="360" height="360" />
+    <img src="assets/lake/crane-river.webp" alt="" width="360" height="360" />
+    <img src="assets/lake/crane-jade.webp" alt="" width="360" height="360" />
+  </div>
+  <div class="veil" data-lake-veil></div>
+</div>
 
 <header class="site-header shell">
   <a class="brand" href="/">
@@ -29,455 +42,182 @@
     <span>Yarukoto</span>
   </a>
   <nav class="site-nav">
-    <a href="#native">Native apps</a>
-    <a href="#plan">Plan</a>
-    <a href="#habits">Habits</a>
-    <a href="#extension">Extension</a>
-    <a href="#vim">Vim keys</a>
-    <a href="#household">Household</a>
-    <a href="#home-assistant">Home Assistant</a>
+    <a class="wide" href="#native">Apps</a>
+    <a class="wide" href="#plan">Plan</a>
+    <a class="wide" href="#habits">Habits</a>
+    <a class="wide" href="#household">Household</a>
     <a href="#install">Install</a>
     <a href="https://docs.yarukotoapp.com/">Docs</a>
-    <a class="repo-pill" href="https://github.com/wyne/yarukoto">github.com/wyne/yarukoto</a>
+    <a href="https://github.com/wyne/yarukoto">GitHub</a>
   </nav>
 </header>
 
 <main>
 
-  <section class="hero shell">
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">Self-hosted todo app</div>
-        <h1>Your household's tasks,<br class="br-wide" /> on your&nbsp;server.</h1>
-        <p class="lede">One container, one SQLite file. Apps for iPhone, Android, the Mac and Windows, shared lists for everyone at home, habits with a streak to keep, and your to-dos right inside Home Assistant.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wyne.github.io/yarukoto/">Try the live demo</a>
-          <a class="btn btn-secondary" href="https://github.com/wyne/yarukoto">View the source</a>
-        </div>
-        <dl class="hero-facts">
-          <div><dt>Native everywhere</dt><dd>iPhone, Android, Mac and Windows.</dd></div>
-          <div><dt>No passwords</dt><dd>Sign in by scanning a QR.</dd></div>
-          <div><dt>Shared and private</dt><dd>One household, lists for each.</dd></div>
-          <div><dt>Home Assistant</dt><dd>Lists become HA to-do lists.</dd></div>
-        </dl>
+  <section class="hero" data-hero data-veil="0">
+    <div class="hero-copy">
+      <h1>Your household’s tasks, <br />on your server.</h1>
+      <p>Shared lists, a week you plan by dragging, and habits worth keeping. One container at home, with native apps for iPhone, Android, Mac and Windows.</p>
+      <div class="actions">
+        <a class="btn btn-light" href="https://wyne.github.io/yarukoto/">Try the live demo</a>
+        <a class="btn btn-glass" href="#install">Install it at home</a>
       </div>
-
-      <figure class="hero-scene" data-hero-scene>
-        <video autoplay muted loop playsinline preload="auto" poster="assets/hero/day.webp" width="1280" height="720" aria-label="A laptop and a phone on a desk, both running Yarukoto. The daylight fades through golden hour into night, and both screens switch to dark mode as a desk lamp comes on."><source src="assets/hero/loop.webm" type="video/webm" /><source src="assets/hero/loop.mp4" type="video/mp4" /></video>
-        <figcaption class="hero-scene-caption" aria-hidden="true">
-          <span>Light mode by day.</span>
-          <span>Dark mode by night.</span>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
-  <!-- ===================== native ===================== -->
-  <section id="native" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Design principle</div>
-      <h2>Apps for iPhone, Android, Mac and Windows</h2>
-      <p class="section-intro">A todo app lives in the gaps of your day: a lock screen, a menu bar, a glance between meetings. So Yarukoto uses each platform's own controls instead of drawing look-alikes, and it ships as a real app on each one. The web app is there too, served by your server, but it isn't the thing wrapped up and called an app.</p>
+  <section id="views" class="scene shell" data-veil="0.1">
+    <h2>Everything done by nightfall.</h2>
+    <div class="pills" role="tablist" aria-label="Views"><button role="tab" id="tab-agenda" aria-controls="view-agenda" aria-selected="true">Agenda</button><button role="tab" id="tab-plan" aria-controls="view-plan" aria-selected="false" tabindex="-1">Plan</button><button role="tab" id="tab-columns" aria-controls="view-columns" aria-selected="false" tabindex="-1">Columns</button><button role="tab" id="tab-list" aria-controls="view-list" aria-selected="false" tabindex="-1">Lists</button><button role="tab" id="tab-done" aria-controls="view-done" aria-selected="false" tabindex="-1">All done</button></div>
+    <div class="window">
+      <img role="tabpanel" id="view-agenda" aria-labelledby="tab-agenda" src="assets/lake/agenda.webp" width="1600" height="1000" alt="Agenda: overdue and due tasks by day, with a task open beside the list showing its formatted notes and a photo" loading="lazy" />
+      <img role="tabpanel" id="view-plan" aria-labelledby="tab-plan" src="assets/lake/plan.webp" width="1600" height="1000" alt="Plan: a week strip under a winter branch, the day’s agenda, and unscheduled tasks waiting beside it" loading="lazy" hidden />
+      <img role="tabpanel" id="view-columns" aria-labelledby="tab-columns" src="assets/lake/columns.webp" width="1600" height="1000" alt="The Home folder as columns: Groceries, House and Family side by side" loading="lazy" hidden />
+      <img role="tabpanel" id="view-list" aria-labelledby="tab-list" src="assets/lake/list.webp" width="1600" height="1000" alt="The House list under a header of orange ginkgo washi paper" loading="lazy" hidden />
+      <img role="tabpanel" id="view-done" aria-labelledby="tab-done" src="assets/lake/done.webp" width="1600" height="1000" alt="An empty Agenda at night: a moon over dark hills, a heron in the water, and the words Done for today. Rest well." loading="lazy" hidden />
     </div>
+  </section>
 
-    <div class="platforms">
-      <article class="platform">
-        <div class="platform-visual visual-phone">
-          <div class="device">
-            <img src="assets/ios-date-menu-framed.webp" width="720" height="1472" alt="Yarukoto on iPhone, picking a task's date from the system's native menu" loading="lazy" />
-          </div>
-        </div>
-        <div class="platform-body">
-          <h3>iPhone</h3>
-          <ul class="ticks">
-            <li>SwiftUI menus and date pickers, and Liquid Glass buttons, from the system itself.</li>
-            <li><b>Mark done</b> and <b>Snooze</b> on the lock screen, caught natively at launch so they work with the app closed.</li>
-            <li>Haptics, swipe actions and a native, virtualized list you can drag to reorder.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="platform">
-        <div class="platform-visual visual-phone">
-          <div class="device">
-            <img src="assets/android-date-dialog-framed.webp" width="720" height="1516" alt="Yarukoto on Android, picking a task's date in the system's Material date dialog" loading="lazy" />
-          </div>
-        </div>
-        <div class="platform-body">
-          <h3>Android</h3>
-          <ul class="ticks">
-            <li>Material date and time dialogs, built with Jetpack Compose rather than imitated.</li>
-            <li>Reminder actions run in a headless task, so tapping <b>Mark done</b> works even after the app has been swiped away.</li>
-            <li>Every tap is written to a durable queue first, so one made out of signal still lands.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="platform">
-        <div class="platform-visual visual-mac">
-          <img class="mac-window" src="assets/mac-window.webp" width="1200" height="755" alt="Yarukoto's Mac window: a sidebar with the household's shared House, Groceries and Family lists, next to every task in the household" loading="lazy" />
-        </div>
-        <div class="platform-body">
-          <h3>Mac</h3>
-          <ul class="ticks">
-            <li>A real Mac Catalyst app with resizable panes, hover, right-click and a menu bar of its own.</li>
-            <li>Built for the keyboard: <kbd>Tab</kbd> between panes, arrows or <kbd>j</kbd> <kbd>k</kbd> to move, <kbd>⌘K</kbd> to go anywhere. <a href="#keyboard">See the keys</a></li>
-            <li>A dense layout made for a pointer, text you can size with <kbd>⌘=</kbd> and <kbd>⌘−</kbd>, and a window that narrows to a slim column beside your work.</li>
-            <li>A menu bar icon whose menu lists what's <b>Overdue</b> and what's due <b>Today</b>, each under its own heading. Tick tasks off right there, and closing the window keeps sync and reminders running. It can open at login, too.</li>
-            <li>A badge count you choose: Today, Overdue, or off. It sets the menu bar number and the Dock badge alike.</li>
-            <li>Updates install in place. One that's waiting shows as a pill beside Settings, rather than a window over your work.</li>
-            <li>System undo, so Edit ▸ Undo reads “Undo Complete Task”. Signed and notarized builds.</li>
-          </ul>
-        </div>
-      </article>
+  <section id="native" class="scene shell" data-veil="0.45">
+    <div class="head" data-reveal>
+      <h2>At home on every device.</h2>
+      <p>Each app uses its platform’s own menus, pickers and gestures. Edits never wait on the network, and sync when your server is in reach.</p>
     </div>
-
-    <div id="download" class="downloads">
-      <div class="downloads-copy">
-        <h3>Download the desktop apps</h3>
-        <p>The same app as your phone, in a window of its own, with the wide layout, keyboard shortcuts and vim keys. Connect it to your server, or explore with sample data first.</p>
-      </div>
-      <div class="downloads-actions">
-        <div class="dl" data-os="mac">
-          <a class="dl-badge is-primary" href="https://github.com/wyne/yarukoto/releases/latest/download/Yarukoto-mac.dmg">
+    <div class="devices" data-reveal>
+      <img class="device-mac" src="assets/lake/mac.webp" width="1600" height="1000" alt="Yarukoto in a wide window, with every list in the sidebar" loading="lazy" />
+      <img class="device-ios" src="assets/ios-date-menu-framed.webp" width="720" height="1472" alt="Yarukoto on iPhone, picking a task's date from the system's native menu" loading="lazy" />
+      <img class="device-android" src="assets/android-date-dialog-framed.webp" width="720" height="1516" alt="Yarukoto on Android, picking a task's date in the system's Material date dialog" loading="lazy" />
+    </div>
+    <div id="download" class="downloads" data-reveal>
+      <div class="dl" data-os="mac">
+        <a class="dl-badge is-primary" href="https://github.com/wyne/yarukoto/releases/latest/download/Yarukoto-mac.dmg">
             <svg class="dl-logo" viewBox="0 0 384 512" aria-hidden="true"><path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
             <span class="dl-text"><span class="dl-small">Download for</span><span class="dl-os">Mac</span></span>
           </a>
-          <span class="dl-meta">Signed and notarized · .dmg</span>
-        </div>
-        <div class="dl" data-os="windows">
-          <a class="dl-badge" href="https://github.com/wyne/yarukoto/releases/latest/download/Yarukoto-windows-setup.exe">
+        <span>Signed and notarized</span>
+      </div>
+      <div class="dl" data-os="windows">
+        <a class="dl-badge" href="https://github.com/wyne/yarukoto/releases/latest/download/Yarukoto-windows-setup.exe">
             <svg class="dl-logo" viewBox="0 0 448 448" aria-hidden="true"><path fill="currentColor" d="M0 0h212v212H0zM236 0h212v212H236zM0 236h212v212H0zM236 236h212v212H236z"/></svg>
             <span class="dl-text"><span class="dl-small">Download for</span><span class="dl-os">Windows</span></span>
           </a>
-          <span class="dl-meta">Windows 10 and 11 · .exe</span>
-        </div>
+        <span>Windows 10 and 11</span>
       </div>
-      <p class="dl-note">The Windows installer isn't signed yet, so the first time it runs Windows asks you to choose <b>More info</b>, then <b>Run anyway</b>. The Mac app installs new versions in place; the Windows app checks for them and offers the download. Every version is on the <a href="https://github.com/wyne/yarukoto/releases">releases page</a>.</p>
+      <p>The Windows installer isn’t signed yet, so the first time it runs, choose <b>More info</b>, then <b>Run anyway</b>. Every version is on the <a href="https://github.com/wyne/yarukoto/releases">releases page</a>.</p>
     </div>
   </section>
 
-  <!-- ===================== plan ===================== -->
-  <section id="plan" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Plan</div>
-      <h2>Plan the week by dragging</h2>
-      <p class="section-intro">Everything without a date, and everything overdue, waits beside a calendar. Find a task, drag it onto a day, and it's scheduled. A finger on a phone works as well as a mouse.</p>
+  <section id="plan" class="scene shell" data-veil="0.6">
+    <div class="head" data-reveal>
+      <h2>Pick up a task. Drop it on a day.</h2>
+      <p>Whatever has no date, or is overdue, waits beside the calendar. Carry one or several, with a mouse or a finger.</p>
     </div>
-    <div class="plan-grid">
-      <div class="browser">
-        <div class="browser-bar">
-          <i></i><i></i><i></i>
-          <span class="url">yarukoto.local:8080/calendar</span>
-        </div>
-        <video class="plan-video" data-plan-video src="assets/plan-drag-desktop.mp4" poster="assets/plan-drag-desktop-poster.webp" width="1140" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Dragging tasks from the Plan pane onto days in the week and the month, including two at once, then moving a scheduled task to another day"></video>
+    <div class="plan-stage" data-reveal>
+      <video class="plan-wide" data-plan-video src="assets/plan-drag-desktop.mp4" poster="assets/plan-drag-desktop-poster.webp" width="1140" height="900" autoplay muted loop playsinline preload="metadata" aria-label="Dragging tasks from the Plan pane onto days in the week and the month, including two at once, then moving a scheduled task to another day"></video>
+      <div class="phone"><video data-plan-video src="assets/plan-drag-phone.mp4" poster="assets/plan-drag-phone-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="On iPhone, long-pressing a task onto a day in the month, then two selected tasks at once"></video></div>
+    </div>
+  </section>
+
+  <section id="habits" class="scene habits" data-veil="0.2">
+    <div class="shell">
+      <div class="head" data-reveal>
+        <h2>Every perfect day folds a crane.</h2>
+        <p>Each habit you keep folds the paper a little further. Keep them all, and the crane is yours.</p>
       </div>
-      <ul class="ticks plan-points">
-        <li><b>Find it fast.</b> Search, or filter by list, tag and date. What still needs a day comes first, highest priority on top.</li>
-        <li><b>Drop it anywhere.</b> A column in the week for the days ahead, or a day in the month for later on.</li>
-        <li><b>Move several at once.</b> Tap a few tasks, then drag them together.</li>
-        <li><b>Rebalance as you go.</b> Anything already on the calendar drags to another day.</li>
-        <li><b>Room for the week.</b> The day columns get the width, the month opens when you need it, and the task pane folds away from its own edge.</li>
+      <div class="mobile">
+        <img class="crane" style="--x:2%;--drop:120px;--size:150px;--t:7s" src="assets/lake/crane-jade.webp" alt="" width="360" height="360" loading="lazy" />
+        <img class="crane" style="--x:15%;--drop:300px;--size:104px;--t:9s" src="assets/lake/crane-gold.webp" alt="" width="360" height="360" loading="lazy" />
+        <img class="crane" style="--x:24%;--drop:60px;--size:76px;--t:6s" src="assets/lake/crane-rose.webp" alt="" width="360" height="360" loading="lazy" />
+        <img class="crane" style="--x:69%;--drop:90px;--size:92px;--t:8s" src="assets/lake/crane-river.webp" alt="" width="360" height="360" loading="lazy" />
+        <img class="crane" style="--x:78%;--drop:290px;--size:128px;--t:7.5s" src="assets/lake/crane-clay.webp" alt="" width="360" height="360" loading="lazy" />
+        <img class="crane" style="--x:90%;--drop:150px;--size:110px;--t:9.5s" src="assets/lake/crane-iris.webp" alt="" width="360" height="360" loading="lazy" />
+        <div class="phone"><img src="assets/lake/perfect-day.webp" width="600" height="1298" alt="A perfect day: a folded paper crane in front of the moon, over a lake at night" loading="lazy" /></div>
+      </div>
+      <ul class="facts" data-reveal>
+        <li><b>Any rhythm</b> Daily, chosen weekdays, or a few times a week.</li>
+        <li><b>Streaks that fit</b> Days in a row, or weeks, to match the habit.</li>
+        <li><b>Well-timed reminders</b> Pick a time, or let it learn when you usually check in.</li>
       </ul>
     </div>
-    <div class="plan-phone">
-      <div class="phone-frame">
-        <video data-plan-video src="assets/plan-drag-phone.mp4" poster="assets/plan-drag-phone-poster.webp" width="600" height="1304" autoplay muted loop playsinline preload="metadata" aria-label="On iPhone, opening Plan task and long-pressing a task onto a day in the month, then two selected tasks at once, then moving a task from today's agenda to another day"></video>
-      </div>
-      <div>
-        <h3>Just as easy on your phone</h3>
-        <p class="body-copy">Tap <b>Plan task</b> and the tasks that need a day slide up from the bottom. Long-press one and the sheet steps aside, leaving the whole calendar to drop it on.</p>
-        <ul class="ticks">
-          <li><b>Carry several.</b> Tap a few, then long-press any of them and they travel together.</li>
-          <li><b>Change your mind.</b> Drag back to the button to cancel, and nothing moves.</li>
-          <li><b>Move what's planned.</b> Drag a task out of the agenda onto another day in the month.</li>
-          <li><b>Swipe through the days.</b> A swipe across the columns moves the week one day at a time.</li>
-        </ul>
-      </div>
+  </section>
+
+  <section id="paper" class="scene" data-veil="0.6">
+    <div class="shell"><div class="head" data-reveal>
+      <h2>A paper for every list.</h2>
+      <p>Eight washi prints to choose from, as a header or as a notebook cover around the whole list.</p>
+    </div></div>
+    <ul class="papers" aria-label="The eight washi papers">
+      <li tabindex="0" style="background-image:url(assets/washi/river.webp)"><span>River</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/iris.webp)"><span>Iris</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/plum.webp)"><span>Plum</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/clay.webp)"><span>Clay</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/ginkgo.webp)"><span>Ginkgo</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/pine.webp)"><span>Pine</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/jade.webp)"><span>Jade</span></li>
+      <li tabindex="0" style="background-image:url(assets/washi/ink.webp)"><span>Ink</span></li>
+    </ul>
+    <figure class="shell garden" data-reveal>
+      <img src="assets/lake/archive.webp" width="1600" height="1000" alt="The Archive as a raked sand garden at night, with a stone for each month" loading="lazy" />
+      <figcaption>
+        <h3>And a garden for what’s finished.</h3>
+        <p>The Archive keeps a stone for each month, and rakes another ring around it for every two dozen tasks you finish.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="household" class="scene shell" data-veil="0.7">
+    <div class="head" data-reveal>
+      <h2>Share the groceries. Keep the rest.</h2>
+      <p>Everyone at home has their own account. Lists start private, and you choose which ones to share.</p>
+    </div>
+    <div class="tiles">
+      <article class="tile tile-side" data-reveal>
+        <h3>Shared, and private</h3>
+        <p>A people icon marks the lists everyone sees.</p>
+        <img src="assets/lake/sidebar.webp" width="418" height="1005" alt="The sidebar: Groceries, House and Family are shared, the other lists are private" loading="lazy" />
+      </article>
+      <article id="signin" class="tile tile-qr" data-reveal>
+        <h3>No passwords</h3>
+        <p>Point a phone at the code and you’re signed in.</p>
+        <img src="assets/lake/signin.webp" width="580" height="620" alt="Yarukoto's sign-in screen, showing a short code and a QR code to scan" loading="lazy" />
+      </article>
+      <article id="home-assistant" class="tile tile-ha" data-reveal>
+        <h3>In Home Assistant, too</h3>
+        <p>Shared lists and saved filters become to-do lists you can tick off from a wall tablet or add to by voice. <a href="https://docs.yarukotoapp.com/integrations/home-assistant/">Set it up</a></p>
+        <img src="assets/ha-todo-groceries.webp" width="1800" height="1047" alt="Home Assistant's To-do lists panel with Yarukoto's Groceries list open" loading="lazy" />
+      </article>
     </div>
   </section>
 
-  <!-- ===================== habits ===================== -->
-  <section id="habits" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Habits</div>
-      <h2>Habits, and a paper crane for every perfect day</h2>
-      <p class="section-intro">The things you mean to do every day, or three times a week, or every few days, live beside your tasks in a tab of their own. Tick one off and the day's ring fills; keep them all and a crane folds itself.</p>
+  <section id="quickadd" class="scene shell" data-veil="0.7">
+    <div class="head" data-reveal>
+      <h2>Say it in one line.</h2>
+      <p>The date, tag, priority and list come out of what you type. Everything else is the title.</p>
     </div>
-    <div class="plan-grid">
-      <div class="browser">
-        <div class="browser-bar">
-          <i></i><i></i><i></i>
-          <span class="url">yarukoto.local:8080/habits</span>
-        </div>
-        <img src="assets/web-habits.webp" width="1600" height="1000" alt="The Habits tab: a ring for today's progress folding a paper crane, a week grid of seven habits with their check-ins, and a streak for each" loading="lazy" />
-      </div>
-      <ul class="ticks plan-points">
-        <li><b>Any rhythm.</b> Every day, chosen weekdays, every few days or weeks, or a number of times a week or month.</li>
-        <li><b>More than once a day.</b> Eight glasses of water is eight taps, with the count on the button.</li>
-        <li><b>Streaks that fit the habit.</b> Days in a row, weeks in a row, or 1 of 3 this week.</li>
-        <li><b>The past year at a glance,</b> for every habit together or one at a time. Missed a day? Fill it in from the habit's calendar.</li>
-        <li><b>Its own sound.</b> Keeping a habit plays a soft press and two wooden notes, apart from a task's ding.</li>
-      </ul>
-    </div>
-    <div class="habits-phones">
-      <div class="habits-phone-pair">
-        <div class="phone-frame">
-          <img src="assets/habits-phone.webp" width="600" height="1298" alt="Habits on a phone: what's due today, what's left this week, and what's done, each with its streak" loading="lazy" />
-        </div>
-        <div class="phone-frame">
-          <img src="assets/habits-perfect-day-phone.webp" width="600" height="1298" alt="A perfect day: a folded paper crane over misty hills at sunrise, with the week's perfect days marked below" loading="lazy" />
-        </div>
-      </div>
-      <div>
-        <h3>A crane for the last one</h3>
-        <p class="body-copy">Each habit kept folds the paper in the day's ring a little further. The last one finishes it, and the crane lands on the water.</p>
-        <ul class="ticks">
-          <li><b>A collection, month by month.</b> Every perfect day leaves a crane, and any of them can be folded again.</li>
-          <li><b>Reminders at the times you pick,</b> only on the days a habit asks for and only while it isn't done.</li>
-          <li><b>Or before you usually do it.</b> Yarukoto learns when you tend to check in and reminds you half an hour earlier.</li>
-        </ul>
-        <figure class="framed framed-shadow habits-reminders">
-          <img src="assets/habits-reminders.webp" width="670" height="335" alt="The Remind me section of a new habit: a 9:00 AM reminder and the Before I usually do it option turned on" loading="lazy" />
-        </figure>
-      </div>
+    <p class="line" data-reveal><span>pay rent</span> <span class="t-date">fri 6pm</span> <span class="t-tag">#home</span> <span class="t-prio">!high</span> <span class="t-list">~admin</span></p>
+    <div class="tiles tiles-two">
+      <article id="extension" class="tile tile-ext" data-reveal>
+        <h3>Save the page you’re on</h3>
+        <p>The browser extension puts it in your Inbox, with whatever you highlighted. It isn’t in the Chrome Web Store yet. <a href="https://docs.yarukotoapp.com/using/browser-extension/">How to install it</a></p>
+        <img src="assets/extension-popup.webp" width="2240" height="940" alt="Yarukoto's popup over an article, with the page's title ready to edit" loading="lazy" />
+      </article>
+      <article id="notes" class="tile tile-notes" data-reveal>
+        <h3>Notes with photos</h3>
+        <p>Formatted as you write, and plain Markdown underneath.</p>
+        <img src="assets/lake/notes.webp" width="578" height="716" alt="A task's notes with bold and italic text and a photo of paint swatches" loading="lazy" />
+      </article>
     </div>
   </section>
 
-  <!-- ===================== paper ===================== -->
-  <section id="paper" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Paper and ink</div>
-      <h2>Washi paper, ink and a sand garden</h2>
-      <p class="section-intro">Each list gets a washi print, and a few quiet places in the app get a picture of their own. All of it follows light and dark mode, and holds still when Reduce Motion is on.</p>
-    </div>
-    <div class="paper-grid">
-      <figure class="paper-item">
-        <div class="framed framed-shadow"><img src="assets/web-list-washi.webp" width="1600" height="1000" alt="The House list under a printed header of orange ginkgo-leaf washi paper, with the print's name beside the title" loading="lazy" /></div>
-        <figcaption><b>A print for every list.</b> Pick from eight washi papers when you make a list, or from the swatch beside its title. The sidebar shows a sample of each.</figcaption>
-      </figure>
-      <figure class="paper-item">
-        <div class="framed framed-shadow"><img src="assets/web-list-notebook.webp" width="1600" height="1000" alt="The House list as a notebook: the ginkgo paper wraps the page like a cover, with a strip of tape at the bottom" loading="lazy" /></div>
-        <figcaption><b>Or a notebook cover.</b> Settings ▸ List paper wraps the whole list in its paper instead. Each device keeps its own choice.</figcaption>
-      </figure>
-      <figure class="paper-item">
-        <div class="framed framed-shadow"><img src="assets/web-agenda-clear.webp" width="1600" height="1000" alt="An empty Agenda: an ink-wash landscape with a red sun, mountains and a heron in the shallows, under the words All clear. Enjoy the afternoon." loading="lazy" /></div>
-        <figcaption><b>An Agenda with nothing left</b> turns into an ink-wash landscape, and its light follows the time of day.</figcaption>
-      </figure>
-      <figure class="paper-item">
-        <div class="framed framed-shadow"><img src="assets/web-archive-garden.webp" width="1600" height="1000" alt="The Archive as a raked sand garden, with a stone for each of the last six months and a count of tasks finished since July" loading="lazy" /></div>
-        <figcaption><b>The Archive is a sand garden.</b> A stone for each month, and another raked ring for every two dozen tasks finished.</figcaption>
-      </figure>
-    </div>
-    <p class="paper-more">Plan's header follows the 24 solar terms of the year, and three paper cranes hang over a lake at the foot of the sidebar.</p>
-  </section>
-
-  <!-- ===================== household ===================== -->
-  <section id="household" class="section shell">
-    <div class="split split-shot-right">
-      <div>
-        <div class="eyebrow">Multiple people</div>
-        <h2>Accounts and shared lists</h2>
-        <p class="body-copy">Everyone gets their own account, their own Inbox, tags, folders and saved filters. Lists start private; share one and everyone at home can see and edit it. The groceries are shared, your work list stays yours.</p>
-        <ul class="ticks">
-          <li><b>Shared lists</b> carry a people icon in the sidebar, so it's always clear who sees what.</li>
-          <li><b>Activity shows what changed,</b> in which list, as it syncs, and opens or restores the task behind each entry.</li>
-          <li><b>Each device signs in on its own</b> and can be signed out from Settings without touching the others.</li>
-          <li><b>Removing someone hides, never deletes.</b> Their devices are signed out and their private lists set aside; restoring them brings it all back.</li>
-        </ul>
-      </div>
-      <div class="household-shots">
-        <figure class="framed household-sidebar">
-          <img src="assets/web-sidebar.webp" width="600" height="1800" alt="Yarukoto's sidebar: Groceries, House and Family are shared lists with a people icon; Reading, Engineering and Admin are private" loading="lazy" />
-        </figure>
-        <figure class="framed household-people">
-          <img src="assets/household-people.webp" width="880" height="1110" alt="The Household section of Settings, listing three people and their devices, including a Home Assistant integration" loading="lazy" />
-        </figure>
+  <section id="keyboard" class="scene shell keys" data-veil="0.7">
+    <div id="vim" data-reveal>
+      <h2>Hands stay on the keys.</h2>
+      <p>Every pane and task is a key away, and vim’s are built into every list: <kbd>j</kbd> <kbd>k</kbd> to move, <kbd>}</kbd> to jump a group, <kbd>za</kbd> to fold it. On the Mac, <kbd>⌘K</kbd> goes anywhere. <a href="https://docs.yarukotoapp.com/using/keyboard/">All the keys</a></p>
+      <div id="ai" class="ai">
+        <h3>Or just ask</h3>
+        <p>Connect an AI assistant over MCP and it can list, add, schedule and finish your tasks. It sees only what your account sees. <a href="https://docs.yarukotoapp.com/integrations/ai-assistants/">Connect one</a></p>
       </div>
     </div>
-  </section>
-
-  <!-- ===================== QR sign-in ===================== -->
-  <section id="signin" class="section shell">
-    <div class="section-head center">
-      <div class="eyebrow">Sign-in</div>
-      <h2>Sign in with a QR code</h2>
-      <p class="section-intro">Signing in is a QR code, in whichever direction has a camera. Every QR also shows a short code you can type, for the devices that don't.</p>
-    </div>
-    <div class="qr-flow">
-      <figure class="qr-step">
-        <div class="framed"><img src="assets/household-invite-qr.webp" width="808" height="980" alt="Settings showing a one-time QR code for a new person named Nao to scan" loading="lazy" /></div>
-        <figcaption><span class="step">1</span><div><b>A new phone scans.</b> Pick New person, type their name, and they point their camera at the QR. It opens Yarukoto already signed in, with nothing to type, and works once.</div></figcaption>
-      </figure>
-      <figure class="qr-step">
-        <div class="framed"><img src="assets/signin-code.webp" width="996" height="856" alt="The web app's sign-in screen showing a code, SSVK-X42D, and a QR code waiting for approval" loading="lazy" /></div>
-        <figcaption><span class="step">2</span><div><b>Or your phone scans it.</b> A browser, a Mac or Home Assistant shows a code and a QR. Scan it with a phone that's signed in, approve, and it finishes signing in by itself.</div></figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===================== Home Assistant ===================== -->
-  <section id="home-assistant" class="band band-ha">
-    <div class="shell ha-grid">
-      <div class="ha-copy">
-        <div class="eyebrow">Home Assistant</div>
-        <h2>Home Assistant integration</h2>
-        <p class="body-copy">The Yarukoto integration turns the lists you pick into Home Assistant to-do lists. Tick off the groceries from a wall tablet, add to them by voice, or build an automation around what's due today.</p>
-        <ul class="ticks">
-          <li><b>Lists work both ways.</b> Add, edit, tick off and delete; it shows up in the app on the next sync.</li>
-          <li><b>Saved filters come along too</b>, like everything tagged <code>#chores</code> this week, ready to be ticked off.</li>
-          <li><b>It only sees what's shared.</b> Home Assistant gets its own household token, approved by code like any device, and never sees anyone's private lists or Inbox.</li>
-        </ul>
-        <ol class="steps">
-          <li>In HACS, add <code>github.com/wyne/yarukoto-home-assistant</code> as a custom repository and install <b>Yarukoto</b>.</li>
-          <li>Add the integration and enter your server's address.</li>
-          <li>Approve the code it shows from your phone, then pick lists and filters.</li>
-        </ol>
-      </div>
-      <div class="ha-shots">
-        <div class="browser">
-          <div class="browser-bar">
-            <i></i><i></i><i></i>
-            <span class="url">homeassistant.local:8123/todo</span>
-          </div>
-          <img src="assets/ha-todo-groceries.webp" width="1800" height="1047" alt="Home Assistant's To-do lists panel showing Yarukoto Groceries, House, Family and two saved filters, with the Groceries list open" loading="lazy" />
-        </div>
-        <div class="browser browser-small">
-          <div class="browser-bar"><i></i><i></i><i></i></div>
-          <img src="assets/ha-todo-filter.webp" width="1440" height="840" alt="The Chores this week saved filter as a Home Assistant to-do list, including a task's Markdown notes" loading="lazy" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== quick add ===================== -->
-  <section id="quickadd" class="section shell">
-    <div class="split split-shot-left">
-      <div class="framed framed-shadow">
-        <img src="assets/web-quick-add.webp" width="1440" height="600" alt="The add field with 'pay water bill ~house fri 10am #bills !high' typed in: each token is tinted where it was typed, a suggestion offers !high to complete with Tab, and the date, time, priority and list buttons light up to match" loading="lazy" />
-      </div>
-      <div>
-        <h2>Add tasks in one line</h2>
-        <div class="syntax-sample">pay rent <span class="tok-date">fri 6pm</span> <span class="tok-meta">#home</span> <span class="tok-prio">!high</span> <span class="tok-meta">~admin</span></div>
-        <p class="body-copy" style="margin:0">The due date and time, the <code>#tag</code>, the <code>!priority</code> and the <code>~list</code> come out of one line. Each one is tinted where you type it, so you can see what was understood before you commit, and anything unrecognized stays as the title. Tab completes the list, tag or priority being typed.</p>
-        <ul class="ticks">
-          <li>Repeats in the same line: <code>every mon, wed</code>, <code>every 2 weeks</code>, or <code>every! 3 days</code> to count from when it's done.</li>
-          <li>Subtasks, notes, tags, priorities, due dates and times. Once a date is set, a clock beside it picks the time.</li>
-          <li>Repeats due weeks away fold into <b>Upcoming repeats</b>, and a date in another year says which.</li>
-          <li>Reminders, with Mark done and Snooze right on the notification.</li>
-          <li>Undo for completing and trashing, and Trash you can restore from.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== browser extension ===================== -->
-  <section id="extension" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Browser extension</div>
-      <h2>Save the page you're on to your Inbox</h2>
-      <p class="section-intro">A recipe to try, an article for later, a product to compare. Click the toolbar button, or press <kbd>⌥⇧A</kbd> (<kbd>Alt+Shift+Y</kbd> on Windows), and the page lands in your Inbox with its address in the notes.</p>
-    </div>
-    <div class="split split-shot-left extension-split">
-      <div class="framed framed-shadow">
-        <img src="assets/extension-popup.webp" width="2240" height="940" alt="An article open in the browser, with a sentence highlighted, and Yarukoto's popup under its toolbar button: the page title ready to edit, the site and the highlighted sentence beneath, and an Add button" loading="lazy" />
-      </div>
-      <div>
-        <ul class="ticks">
-          <li><b>The title, ready to edit.</b> It's filled in and selected, so type to replace it, or press <kbd>↩</kbd> to keep it.</li>
-          <li><b>Highlight first to keep a quote.</b> Selected text goes in the notes under the address.</li>
-          <li><b>Right-click a link</b> to add the link instead of the page you're on.</li>
-          <li><b>Connects with a code.</b> Settings ▸ Household makes one to paste, and the extension shows up under Devices, where you can sign it out.</li>
-        </ul>
-        <p class="body-copy extension-note">For Chrome, Edge and other browsers that run Chrome extensions. It isn't in the Chrome Web Store yet, so for now it loads from a folder in the source. <a href="https://docs.yarukotoapp.com/using/browser-extension/">How to install it</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== notes ===================== -->
-  <section id="notes" class="section shell">
-    <div class="split split-shot-right split-notes">
-      <div>
-        <div class="eyebrow">Notes</div>
-        <h2>Notes that look like notes</h2>
-        <p class="body-copy">A task's notes are formatted as you write them: bold and italics show as bold and italics, and links as links, not as the symbols behind them. Underneath it's still Markdown, so nothing is locked in and the source is a tap away.</p>
-        <ul class="ticks">
-          <li><b>Photos in the note.</b> Add one from the toolbar or paste it in, and it syncs with the task to everyone who can see it.</li>
-          <li><b>Open it full size</b> to zoom, pan and save it, or share it from your phone.</li>
-          <li><b>Links open from the text.</b> An address written out in full becomes a link by itself.</li>
-          <li><b>A native editor on each platform,</b> so selection, spelling and the keyboard behave the way they do everywhere else.</li>
-        </ul>
-      </div>
-      <figure class="framed framed-shadow notes-shot">
-        <img src="assets/web-notes-pane.webp" width="590" height="1250" alt="A task's notes with bold and italic text and a photo of three paint swatch cards, under the formatting toolbar" loading="lazy" />
-      </figure>
-    </div>
-  </section>
-
-  <!-- ===================== keyboard ===================== -->
-  <section id="keyboard" class="section shell">
-    <div class="split split-shot-right">
-      <div>
-        <div class="eyebrow">Keyboard</div>
-        <h2>Keyboard shortcuts, and vim keys</h2>
-        <p class="body-copy">Every pane is a stop on <kbd>Tab</kbd>, the arrows move inside it, and <kbd>Esc</kbd> always lands you back on the list. Add a task, file it, open the next one and check off the last, without touching the trackpad.</p>
-        <ul class="ticks">
-          <li><b>Tab between panes:</b> sidebar, add field, list and task. <kbd>⇧Tab</kbd> goes back, and in a task it steps from title to notes to subtasks.</li>
-          <li><b>Arrows to move:</b> <kbd>↑</kbd> <kbd>↓</kbd> through tasks or views, <kbd>⌘↑</kbd> <kbd>⌘↓</kbd> to either end, <kbd>Space</kbd> to peek and <kbd>↩</kbd> to edit.</li>
-          <li><b>Or vim, built in:</b> <kbd>j</kbd> <kbd>k</kbd>, <kbd>gg</kbd> <kbd>G</kbd>, <kbd>{</kbd> <kbd>}</kbd> and the <kbd>z</kbd> folds work in every task list. <a href="#vim">See the vim keys</a></li>
-          <li><b>Retrace your steps:</b> <kbd>⌃Tab</kbd> flips back to the task you had open before, <kbd>⌘[</kbd> <kbd>⌘]</kbd> go back and forward through views, and <kbd>⇧⌘[</kbd> <kbd>⇧⌘]</kbd> step through the sidebar.</li>
-          <li><b>On the Mac, one key per place:</b> <kbd>⌘1</kbd>–<kbd>⌘9</kbd> for views, <kbd>⌘S</kbd> and <kbd>⌘D</kbd> for the sidebar and task pane.</li>
-          <li><b><kbd>⌘K</kbd> for everything else:</b> go to any list, tag, view or filter, change grouping and sort, or file the selected tasks with <kbd>⇧⌘M</kbd> Move to List and <kbd>⇧⌘T</kbd> Edit Tags. <kbd>⌘O</kbd> finds a task by name, and both live in the same menu, so one key hands over to the other.</li>
-          <li><b>Hold <kbd>⌘</kbd> to see the keys</b> labelled on the sidebar, the add field and search. <kbd>⌘/</kbd> lists every shortcut, built from the same table as the menu bar, so it is never out of date. <a href="https://docs.yarukotoapp.com/using/keyboard/">All the keys</a></li>
-        </ul>
-      </div>
-      <div class="keymap" aria-hidden="true">
-        <div class="keymap-window">
-          <div class="keymap-bar"><i></i><i></i><i></i></div>
-          <div class="keymap-panes">
-            <div class="keymap-pane keymap-side">
-              <span class="km-row"></span>
-              <span class="km-row is-on"></span>
-              <span class="km-row"></span>
-              <span class="km-row km-short"></span>
-              <span class="km-row km-short"></span>
-              <span class="km-keys"><kbd>↑</kbd><kbd>↓</kbd></span>
-            </div>
-            <div class="keymap-pane keymap-list">
-              <span class="km-add">Add a task…</span>
-              <span class="km-task"><b></b><span></span></span>
-              <span class="km-task is-on"><b></b><span></span></span>
-              <span class="km-task"><b></b><span class="km-short"></span></span>
-              <span class="km-task"><b></b><span></span></span>
-              <span class="km-keys"><kbd>j</kbd><kbd>k</kbd><kbd>Space</kbd><kbd>↩</kbd></span>
-            </div>
-            <div class="keymap-pane keymap-task">
-              <span class="km-field km-title"></span>
-              <span class="km-field km-notes"></span>
-              <span class="km-sub"></span>
-              <span class="km-sub km-short"></span>
-              <span class="km-keys"><kbd>Tab</kbd><kbd>Esc</kbd></span>
-            </div>
-          </div>
-        </div>
-        <div class="keymap-flow">
-          <span>Sidebar</span><kbd>Tab</kbd><span>List</span><kbd>Tab</kbd><span>Task</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ===================== vim ===================== -->
-  <section id="vim" class="band band-vim">
-    <div class="shell vim">
-      <div class="section-head">
-        <div class="eyebrow">Vim keys</div>
-        <h2>Vim keys in every task list</h2>
-        <p class="section-intro">If your fingers already reach for <kbd>j</kbd> and <kbd>k</kbd>, the task list follows them. Move, jump between groups, fold them away and start a new task without reaching for the arrows. They're built into the list rather than added on top, so they're always on, in the Mac app, the Windows app and the browser alike.</p>
-      </div>
-
-      <div class="vim-grid">
+    <div data-reveal>
         <figure class="vim-demo" data-vim-demo aria-label="A task list driven from the keyboard: j and k move the cursor, } jumps to the next group, za folds it, zM and zR fold and open every group, and o starts a new task">
           <div class="vim-window" aria-hidden="true">
             <div class="vim-bar"><i></i><i></i><i></i><span>Agenda</span></div>
@@ -489,124 +229,15 @@
             </div>
           </div>
         </figure>
-
-        <div class="vim-copy">
-          <div class="vim-cards">
-            <div class="vim-card">
-              <h3>Move</h3>
-              <dl>
-                <div><dt><kbd>j</kbd> <kbd>k</kbd></dt><dd>Next and previous task</dd></div>
-                <div><dt><kbd>gg</kbd> <kbd>G</kbd></dt><dd>First and last task</dd></div>
-                <div><dt><kbd>⌃E</kbd> <kbd>⌃Y</kbd></dt><dd>Scroll a row, the cursor stays put</dd></div>
-              </dl>
-            </div>
-            <div class="vim-card">
-              <h3>Groups</h3>
-              <dl>
-                <div><dt><kbd>}</kbd> <kbd>{</kbd></dt><dd>Next group, or back to this one's start</dd></div>
-                <div><dt><kbd>za</kbd> <kbd>zo</kbd> <kbd>zc</kbd></dt><dd>Toggle, open or fold this group</dd></div>
-                <div><dt><kbd>zM</kbd> <kbd>zR</kbd></dt><dd>Fold or open every group</dd></div>
-              </dl>
-            </div>
-            <div class="vim-card">
-              <h3>Act</h3>
-              <dl>
-                <div><dt><kbd>o</kbd> <kbd>i</kbd></dt><dd>Start a new task</dd></div>
-                <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
-                <div><dt><kbd>\</kbd></dt><dd>Show or hide the sidebar</dd></div>
-              </dl>
-            </div>
-          </div>
-          <ul class="ticks">
-            <li><b>Never in the way of typing.</b> Letters only reach the list while it holds the keyboard, so a j in a task's title is just a j.</li>
-            <li><b>Folds you can land on.</b> A folded group's header is a stop of its own, so <kbd>j</kbd> and <kbd>k</kbd> reach it and <kbd>za</kbd> opens it again.</li>
-            <li><b>Works with everything else.</b> <kbd>Space</kbd> peeks at the task under the cursor, <kbd>↩</kbd> edits it and <kbd>⌘↩</kbd> checks it off, along with any others you've selected with <kbd>⇧↓</kbd>.</li>
-            <li><b>The same in a browser,</b> where <kbd>o</kbd>, <kbd>/</kbd> and <kbd>\</kbd> stand in for the New Task, Find and sidebar keys the browser keeps for itself. <a href="https://docs.yarukotoapp.com/using/keyboard/#the-task-list">All the list keys</a></li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section id="views" class="section shell">
-    <div class="section-head">
-      <div class="eyebrow">Views</div>
-      <h2>Views and saved filters</h2>
-      <p class="section-intro">The same tasks, cut the way you think about them. Every view is a real link, so the one you live in is a bookmark away.</p>
+  <section id="install" class="scene shell install" data-veil="0.75">
+    <div class="head" data-reveal>
+      <h2>One container, one file.</h2>
+      <p>It runs on amd64 and arm64, and your tasks live in a single SQLite file in a folder you own.</p>
     </div>
-    <div class="showcase" data-showcase>
-      <div class="showcase-tabs" role="tablist" aria-label="Views">
-        <button class="showcase-tab" role="tab" id="tab-today" aria-controls="panel-today" aria-selected="true">
-          <b>Agenda</b>
-          <span>What's due today, or the next few days a section each, with the overdue on top and the finished folded away.</span>
-          <i class="showcase-progress" aria-hidden="true"></i>
-        </button>
-        <button class="showcase-tab" role="tab" id="tab-calendar" aria-controls="panel-calendar" aria-selected="false" tabindex="-1">
-          <b>Plan the week</b>
-          <span>Drag an unscheduled task onto a day. The month stays in view while you do.</span>
-          <i class="showcase-progress" aria-hidden="true"></i>
-        </button>
-        <button class="showcase-tab" role="tab" id="tab-columns" aria-controls="panel-columns" aria-selected="false" tabindex="-1">
-          <b>Columns</b>
-          <span>Any grouped view as columns, on a phone too. Drag a card across and its list, date, tag or priority changes with it.</span>
-          <i class="showcase-progress" aria-hidden="true"></i>
-        </button>
-        <button class="showcase-tab" role="tab" id="tab-filters" aria-controls="panel-filters" aria-selected="false" tabindex="-1">
-          <b>Saved filters</b>
-          <span>Chores due this week, or everything tagged #bills. Save it once and it's a chip on every device, and a list in Home Assistant.</span>
-          <i class="showcase-progress" aria-hidden="true"></i>
-        </button>
-        <button class="showcase-tab" role="tab" id="tab-detail" aria-controls="panel-detail" aria-selected="false" tabindex="-1">
-          <b>The whole task</b>
-          <span>Formatted notes with photos, subtasks and a reminder, open beside the list so you never lose your place.</span>
-          <i class="showcase-progress" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="browser showcase-stage">
-        <div class="browser-bar">
-          <i></i><i></i><i></i>
-          <span class="url" data-showcase-url>yarukoto.local:8080/today</span>
-        </div>
-        <div class="showcase-panels">
-          <img role="tabpanel" id="panel-today" aria-labelledby="tab-today" data-url="yarukoto.local:8080/today" class="is-active" src="assets/web-today.webp" width="1600" height="1000" alt="Today view: due and overdue tasks from shared and private lists" loading="lazy" />
-          <img role="tabpanel" id="panel-calendar" aria-labelledby="tab-calendar" data-url="yarukoto.local:8080/calendar" src="assets/web-calendar.webp" width="1600" height="1000" alt="Plan view: a month grid above the day's agenda, with unscheduled tasks beside it ready to drag onto a day" loading="lazy" />
-          <img role="tabpanel" id="panel-columns" aria-labelledby="tab-columns" data-url="yarukoto.local:8080/inbox?folderId=f-home" src="assets/web-columns.webp" width="1600" height="1000" alt="The Home folder as columns: Groceries, House and Family side by side, each with its own Add task, and Completed folded to a strip" loading="lazy" />
-          <img role="tabpanel" id="panel-filters" aria-labelledby="tab-filters" data-url="yarukoto.local:8080/browse?savedFilterId=sf-1" src="assets/web-filters.webp" width="1600" height="1000" alt="Search with the Chores this week saved filter selected, showing four chores across the House list" loading="lazy" />
-          <img role="tabpanel" id="panel-detail" aria-labelledby="tab-detail" data-url="yarukoto.local:8080/today" src="assets/web-task-pane.webp" width="2000" height="1250" alt="Task pane beside the list with a date, priority, a tag, and formatted notes holding a photo of paint swatches" loading="lazy" />
-        </div>
-      </div>
-      <p class="showcase-caption" data-showcase-caption aria-hidden="true">What's due today, or the next few days a section each, with the overdue on top and the finished folded away.</p>
-    </div>
-  </section>
-
-  <!-- ===================== AI ===================== -->
-  <section id="ai" class="section-tight shell">
-    <div class="split split-top ai-split">
-      <div>
-        <div class="eyebrow">AI assistants</div>
-        <h2>Connect AI assistants with MCP</h2>
-        <p class="body-copy">The server speaks the Model Context Protocol at <code>/mcp</code>, so any assistant or agent that supports MCP can list, add, schedule and complete your tasks. It sees exactly what your account sees, and “friday” means friday in your time zone, not the container's.</p>
-      </div>
-      <pre class="terminal terminal-dense"><span class="c"># add to any MCP client</span>
-URL   https://todo.example.com/mcp
-Auth  Bearer $YARUKOTO_TOKEN
-
-<span class="c"># then just ask</span>
-<span class="c">› what's due on the house list?</span></pre>
-    </div>
-  </section>
-
-  <section id="install" class="band">
-    <div class="shell install">
-      <div class="install-head">
-        <div>
-          <div class="eyebrow">Install</div>
-          <h2>Install</h2>
-        </div>
-        <p class="body-copy">One container, <code>ghcr.io/wyne/yarukoto</code>, built for amd64 and arm64. Your tasks live in a single SQLite file in the folder you mount, and survive every update.</p>
-      </div>
-
-      <div class="install-tabs" role="tablist" aria-label="Ways to install" data-tabs>
+      <div class="install-tabs" role="tablist" aria-label="Ways to install">
         <button role="tab" id="itab-compose" aria-controls="ipanel-compose" aria-selected="true">Docker Compose <em>Recommended</em></button>
         <button role="tab" id="itab-run" aria-controls="ipanel-run" aria-selected="false" tabindex="-1">docker run</button>
         <button role="tab" id="itab-synology" aria-controls="ipanel-synology" aria-selected="false" tabindex="-1">Synology NAS</button>
@@ -722,108 +353,27 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build</
           </div>
         </div>
       </div>
-
-      <div class="after-install">
-        <h3>After installing</h3>
-        <div class="after-grid">
-          <div>
-            <span class="step">1</span>
-            <h4>Sign in as the owner</h4>
-            <p>Open the server in a browser or the app and use the token once. That account is the household's admin.</p>
-          </div>
-          <div>
-            <span class="step">2</span>
-            <h4>Bring in the household</h4>
-            <p>Settings → Household → New person shows a QR. Each phone scans it and is signed in. No more tokens.</p>
-          </div>
-          <div>
-            <span class="step">3</span>
-            <h4>Add HTTPS for outside</h4>
-            <p>Fine as plain HTTP at home. Before it faces the internet, put Caddy, Traefik or your NAS's reverse proxy in front.</p>
-          </div>
-          <div>
-            <span class="step">4</span>
-            <h4>Back up the snapshots</h4>
-            <p>The server writes a snapshot to <code>data/backups</code> every day and keeps the newest seven. Point Restic, Hyper Backup or whatever you use at that folder. <a href="https://docs.yarukotoapp.com/self-hosting/backups/">More on backups</a>.</p>
-          </div>
-        </div>
-        <p class="install-note install-more">The <a href="https://docs.yarukotoapp.com/getting-started/docker/">installation guide</a> covers each route in full, and every setting, like trash retention and history depth, is in the <a href="https://docs.yarukotoapp.com/self-hosting/configuration/">configuration reference</a>.</p>
-      </div>
-    </div>
+      <ul class="facts">
+        <li><b>Sign in once with the token</b> That account is the household’s admin.</li>
+        <li><b>Bring in everyone else</b> Settings, Household, New person shows a QR for each phone to scan.</li>
+        <li><b>Backups are already running</b> A snapshot every day, with the newest seven kept. <a href="https://docs.yarukotoapp.com/self-hosting/backups/">Store them elsewhere</a></li>
+      </ul>
+      <p class="install-more">Reaching it from outside? Put <a href="https://docs.yarukotoapp.com/self-hosting/reverse-proxy/">HTTPS in front</a> first. The <a href="https://docs.yarukotoapp.com/getting-started/docker/">installation guide</a> covers every route in full.</p>
   </section>
 
-  <section class="section-tight shell">
-    <h2>Compared with a hosted todo app</h2>
-    <table class="compare">
-      <thead>
-        <tr>
-          <th scope="col"><span class="sr-only"></span></th>
-          <th scope="col" class="us">Yarukoto</th>
-          <th scope="col">Hosted service</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">Where the data lives</th>
-          <td class="us">One SQLite file you can copy</td>
-          <td class="them">Someone else's database</td>
-        </tr>
-        <tr>
-          <th scope="row">Cost</th>
-          <td class="us">A container on hardware you own</td>
-          <td class="them">Per month, per person, per tier</td>
-        </tr>
-        <tr>
-          <th scope="row">Signing in</th>
-          <td class="us">Scan a QR, no passwords</td>
-          <td class="them">Email, password, session</td>
-        </tr>
-        <tr>
-          <th scope="row">Your smart home</th>
-          <td class="us">Local Home Assistant integration</td>
-          <td class="them">A cloud integration, if any</td>
-        </tr>
-        <tr>
-          <th scope="row">Offline</th>
-          <td class="us">UI never waits on the network</td>
-          <td class="them">Varies; often read-only</td>
-        </tr>
-        <tr>
-          <th scope="row">If it shuts down</th>
-          <td class="us">It doesn't — you're running it</td>
-          <td class="them">Export and start over</td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section class="section-tight shell">
-    <div class="native-callout">
-      <div>
-        <div class="eyebrow">Against other self-hosted options</div>
-        <h2>Built for your phone, not merely available on it.</h2>
-      </div>
-      <p class="body-copy">Many self-hosted task managers are built around the browser. Yarukoto treats iOS and Android as first-class clients, with offline edits that queue locally and sync when your server is reachable again.</p>
-    </div>
-  </section>
-
-  <section class="section-tight shell">
-    <div class="cta">
-      <div>
-        <h2>Try it with sample data</h2>
-        <p>Sample data mode runs the whole app client-side — no server needed. Everything stays on the device and resets when you reload.</p>
-      </div>
-      <div class="cta-actions">
-        <a class="btn btn-primary" href="https://wyne.github.io/yarukoto/">Explore with sample data</a>
-        <a class="btn btn-secondary" href="https://docs.yarukotoapp.com/getting-started/docker/">Read the setup guide</a>
-      </div>
+  <section class="morning" data-morning data-veil="0">
+    <h2>Start tomorrow with a clear list.</h2>
+    <p>Sample data runs the whole app in your browser. No server needed, and it resets when you reload.</p>
+    <div class="actions">
+      <a class="btn btn-light" href="https://wyne.github.io/yarukoto/">Try the live demo</a>
+      <a class="btn btn-glass" href="https://github.com/wyne/yarukoto">View the source</a>
     </div>
   </section>
 
 </main>
 
 <footer class="site-footer shell">
-  <span>Yarukoto — a self-hosted todo app. MIT.</span>
+  <span>Yarukoto, a self-hosted todo app. MIT.</span>
   <nav>
     <a href="https://github.com/wyne/yarukoto">Source</a>
     <a href="https://docs.yarukotoapp.com/">Docs</a>
@@ -833,362 +383,7 @@ docker compose -f docker-compose.yml -f docker-compose.build.yml up -d --build</
   </nav>
 </footer>
 
-<script>
-(function () {
-  // Lead with the visitor's own platform: a Windows PC gets the Windows badge
-  // first and dark. Everything else keeps the Mac first.
-  var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '').toLowerCase();
-  if (p.indexOf('win') !== 0) return;
-  var mac = document.querySelector('.dl[data-os="mac"]');
-  var win = document.querySelector('.dl[data-os="windows"]');
-  if (!mac || !win) return;
-  mac.parentNode.insertBefore(win, mac);
-  mac.querySelector('.dl-badge').classList.remove('is-primary');
-  win.querySelector('.dl-badge').classList.add('is-primary');
-})();
-</script>
-
-<script>
-(function () {
-  // The Plan clips loop on their own; with reduced motion they wait for a click instead.
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    document.querySelectorAll('[data-plan-video]').forEach(function (video) {
-      video.removeAttribute('autoplay');
-      video.pause();
-      video.controls = true;
-    });
-  }
-})();
-</script>
-<script>
-(function () {
-  // Install tabs: one panel shown at a time, arrow keys move between tabs.
-  document.querySelectorAll('[data-tabs]').forEach(function (list) {
-    var tabs = Array.prototype.slice.call(list.querySelectorAll('[role="tab"]'));
-    function select(i, focus) {
-      tabs.forEach(function (tab, j) {
-        var on = j === i;
-        tab.setAttribute('aria-selected', on ? 'true' : 'false');
-        tab.tabIndex = on ? 0 : -1;
-        document.getElementById(tab.getAttribute('aria-controls')).hidden = !on;
-      });
-      if (focus) tabs[i].focus();
-    }
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () { select(i); });
-      tab.addEventListener('keydown', function (e) {
-        var d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-        if (!d) return;
-        e.preventDefault();
-        select((i + d + tabs.length) % tabs.length, true);
-      });
-    });
-  });
-
-  // Copy buttons copy the code block beside them, without the comments.
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var pre = btn.closest('.codeblock').querySelector('pre').cloneNode(true);
-      pre.querySelectorAll('.c').forEach(function (c) { c.remove(); });
-      var text = pre.textContent.replace(/[ \t]+$/gm, '');
-      if (!navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(function () {
-        btn.textContent = 'Copied';
-        btn.classList.add('is-copied');
-        setTimeout(function () {
-          btn.textContent = 'Copy';
-          btn.classList.remove('is-copied');
-        }, 1600);
-      });
-    });
-  });
-
-  // Sections ease in as they scroll into view. Siblings in a group follow
-  // each other by a beat. Skipped under reduced motion or without
-  // IntersectionObserver, where everything is simply shown.
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var groups = ['.platforms', '#household .split', '.qr-flow', '.ha-grid', '#quickadd .split', '#ai .split', '.after-grid', '.vim-grid'];
-  var singles = ['.section-head', '.showcase', '.install-head', '.install-tabs', '.install-panel:not([hidden])', '.after-install > h3', '.compare', '.cta'];
-  var items = [];
-  groups.forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (group) {
-      Array.prototype.forEach.call(group.children, function (el, i) {
-        el.style.setProperty('--reveal-delay', Math.min(i, 4) * 90 + 'ms');
-        items.push(el);
-      });
-    });
-  });
-  singles.forEach(function (sel) {
-    document.querySelectorAll(sel).forEach(function (el) { items.push(el); });
-  });
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (!entry.isIntersecting) return;
-      var el = entry.target;
-      io.unobserve(el);
-      el.classList.add('is-in');
-      // Once it has settled, hand the element back to its own transitions.
-      setTimeout(function () {
-        el.removeAttribute('data-reveal');
-        el.classList.remove('is-in');
-        el.style.removeProperty('--reveal-delay');
-      }, 1300);
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-  // Anything already on screen stays put; the rest is hidden without a
-  // transition, so nothing visibly fades out before it fades in.
-  var root = document.documentElement;
-  root.classList.add('motion', 'motion-init');
-  items.forEach(function (el) {
-    if (el.getBoundingClientRect().top < window.innerHeight) return;
-    el.setAttribute('data-reveal', '');
-    io.observe(el);
-  });
-  void root.offsetHeight;
-  root.classList.remove('motion-init');
-})();
-</script>
-<script>
-(function () {
-  // The hero scene loops day to night and back: 8s of dusk, a 1.5s hold on
-  // night, the same 8s reversed, a 1.5s hold on day. The caption follows the
-  // screens. Under reduced motion the day still stays put.
-  var scene = document.querySelector('[data-hero-scene]');
-  if (!scene) return;
-  var video = scene.querySelector('video');
-  var DARK_AT = 0.66 * 8; // seconds in, where the screens have switched to dark mode
-  var LOOP = 19;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    video.removeAttribute('autoplay');
-    video.preload = 'none';
-    video.pause();
-    return;
-  }
-  video.addEventListener('timeupdate', function () {
-    var t = video.currentTime;
-    scene.classList.toggle('is-night', t >= DARK_AT && t <= LOOP - DARK_AT);
-  });
-})();
-</script>
-<script>
-(function () {
-  var root = document.querySelector('[data-showcase]');
-  if (!root) return;
-  var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-  var url = root.querySelector('[data-showcase-url]');
-  var caption = root.querySelector('[data-showcase-caption]');
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var current = 0, timer = null, ROTATE_MS = 6000;
-
-  function select(i, focus) {
-    current = (i + tabs.length) % tabs.length;
-    tabs.forEach(function (tab, j) {
-      var on = j === current;
-      var panel = document.getElementById(tab.getAttribute('aria-controls'));
-      tab.setAttribute('aria-selected', on ? 'true' : 'false');
-      tab.tabIndex = on ? 0 : -1;
-      panel.classList.toggle('is-active', on);
-      if (on && url) url.textContent = panel.getAttribute('data-url');
-      if (on && caption) caption.textContent = tab.querySelector('span').textContent;
-    });
-    if (focus) tabs[current].focus();
-  }
-
-  function stop() {
-    if (timer) clearInterval(timer);
-    timer = null;
-    root.classList.remove('is-rotating');
-  }
-
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { stop(); select(i); });
-    tab.addEventListener('keydown', function (e) {
-      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-      if (!d) return;
-      e.preventDefault();
-      stop();
-      select(current + d, true);
-    });
-  });
-
-  // Rotate through the views until someone picks one, but only while the
-  // section is on screen, so it starts from Today when they scroll to it.
-  if (!reduce && 'IntersectionObserver' in window) {
-    var started = false;
-    new IntersectionObserver(function (entries, obs) {
-      if (started || !entries[0].isIntersecting) return;
-      started = true;
-      obs.disconnect();
-      root.classList.add('is-rotating');
-      timer = setInterval(function () { select(current + 1); }, ROTATE_MS);
-    }, { threshold: 0.4 }).observe(root);
-  }
-})();
-</script>
-
-<script>
-(function () {
-  // The vim demo: a scripted run of keys over a small list, using the same
-  // rules as the app. A folded group is a stop of its own; open ones stop on
-  // their tasks. It runs only while on screen, and holds one frame under
-  // reduced motion.
-  var root = document.querySelector('[data-vim-demo]');
-  if (!root) return;
-  var listEl = root.querySelector('[data-vim-list]');
-  var keysEl = root.querySelector('[data-vim-keys]');
-  var whatEl = root.querySelector('[data-vim-what]');
-  var addEl = root.querySelector('[data-vim-add]');
-  var addText = root.querySelector('[data-vim-add-text]');
-
-  function fresh() {
-    return {
-      groups: [
-        { name: 'Today', folded: false, tasks: ['Pay the water bill', 'Call the plumber', 'Book the dentist'] },
-        { name: 'Tomorrow', folded: false, tasks: ['Pick up dry cleaning', 'Renew passport'] },
-        { name: 'Saturday', folded: false, tasks: ['Clean the gutters', 'Plan the weekend trip'] }
-      ],
-      at: { g: 0, t: 0 },
-      draft: null
-    };
-  }
-  var st = fresh();
-
-  // Cursor stops in order: a folded group's header (t: -1), or each open group's tasks.
-  function stops() {
-    var out = [];
-    st.groups.forEach(function (g, gi) {
-      if (g.folded) out.push({ g: gi, t: -1 });
-      else g.tasks.forEach(function (_, ti) { out.push({ g: gi, t: ti }); });
-    });
-    return out;
-  }
-  function index() {
-    var s = stops();
-    for (var i = 0; i < s.length; i++) if (s[i].g === st.at.g && s[i].t === st.at.t) return i;
-    return 0;
-  }
-  function go(i) {
-    var s = stops();
-    st.at = s[Math.max(0, Math.min(s.length - 1, i))];
-  }
-  function firstOf(gi) {
-    return st.groups[gi].folded ? { g: gi, t: -1 } : { g: gi, t: 0 };
-  }
-  var act = {
-    j: function () { go(index() + 1); },
-    k: function () { go(index() - 1); },
-    gg: function () { go(0); },
-    G: function () { go(stops().length - 1); },
-    '}': function () { if (st.at.g < st.groups.length - 1) st.at = firstOf(st.at.g + 1); },
-    '{': function () {
-      if (st.at.t > 0) st.at = firstOf(st.at.g);
-      else if (st.at.g > 0) st.at = firstOf(st.at.g - 1);
-    },
-    za: function () {
-      var g = st.groups[st.at.g];
-      g.folded = !g.folded;
-      st.at = firstOf(st.at.g);
-    },
-    zM: function () {
-      st.groups.forEach(function (g) { g.folded = true; });
-      st.at = { g: st.at.g, t: -1 };
-    },
-    zR: function () {
-      st.groups.forEach(function (g) { g.folded = false; });
-      if (st.at.t < 0) st.at = { g: st.at.g, t: 0 };
-    }
-  };
-
-  var NEW = 'Return library books';
-  var script = [
-    ['j', 'Next task'],
-    ['j', 'Next task'],
-    ['}', 'Next group'],
-    ['za', 'Fold the group'],
-    ['j', 'Next task'],
-    ['k', 'Back onto the folded group'],
-    ['za', 'Open it again'],
-    ['zM', 'Fold every group'],
-    ['j', 'Next group'],
-    ['zR', 'Open every group'],
-    ['G', 'Last task'],
-    ['{', 'Start of this group'],
-    ['gg', 'First task'],
-    ['o', 'New task'],
-    ['type', ''],
-    ['↩', 'Added'],
-    ['Esc', 'Back to the list']
-  ];
-
-  function render() {
-    var html = '';
-    st.groups.forEach(function (g, gi) {
-      var onHead = st.at.g === gi && st.at.t === -1 && st.draft === null;
-      html += '<div class="vim-group' + (g.folded ? ' is-folded' : '') + (onHead ? ' is-on' : '') + '">' +
-        '<span class="vim-chev"></span>' + g.name +
-        (g.folded ? '<span class="vim-count">' + g.tasks.length + '</span>' : '') + '</div>';
-      if (g.folded) return;
-      g.tasks.forEach(function (t, ti) {
-        var on = st.at.g === gi && st.at.t === ti && st.draft === null;
-        html += '<div class="vim-task' + (on ? ' is-on' : '') + '"><b></b><span>' + t + '</span></div>';
-      });
-    });
-    listEl.innerHTML = html;
-    var typing = st.draft !== null;
-    addEl.classList.toggle('is-on', typing);
-    addText.textContent = typing ? st.draft : 'Add a task…';
-    addText.classList.toggle('is-draft', typing && st.draft.length > 0);
-  }
-  function say(keys, what) {
-    keysEl.textContent = keys || ' ';
-    whatEl.textContent = what || ' ';
-    keysEl.classList.remove('is-pressed');
-    void keysEl.offsetWidth;
-    if (keys) keysEl.classList.add('is-pressed');
-  }
-
-  render();
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    act.j(); act.j(); act['}'](); act.za();
-    render();
-    say('za', 'Fold the group');
-    return;
-  }
-
-  var step = 0, timer = null, visible = false;
-  function tick() {
-    timer = null;
-    if (!visible) return;
-    if (step >= script.length) {
-      st = fresh(); step = 0;
-      render(); say('', '');
-      timer = setTimeout(tick, 1400);
-      return;
-    }
-    var s = script[step++];
-    var delay = 1250;
-    if (s[0] === 'o') { st.draft = ''; }
-    else if (s[0] === 'type') {
-      var n = (st.draft || '').length;
-      if (n < NEW.length) { st.draft = NEW.slice(0, n + 1); step--; delay = 55; }
-      else delay = 500;
-      render();
-      timer = setTimeout(tick, delay);
-      return;
-    }
-    else if (s[0] === '↩') { st.groups[0].tasks.unshift(st.draft); st.draft = ''; }
-    else if (s[0] === 'Esc') { st.draft = null; st.at = { g: 0, t: 0 }; }
-    else act[s[0]]();
-    render();
-    say(s[0], s[1]);
-    timer = setTimeout(tick, delay);
-  }
-  if (!('IntersectionObserver' in window)) { visible = true; tick(); return; }
-  new IntersectionObserver(function (entries) {
-    visible = entries[0].isIntersecting;
-    if (visible && !timer) timer = setTimeout(tick, 600);
-  }, { threshold: 0.3 }).observe(root);
-})();
-</script>
+<script src="lake.js"></script>
+<script src="page.js"></script>
 </body>
 </html>
